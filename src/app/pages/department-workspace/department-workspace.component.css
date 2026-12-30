@@ -1,0 +1,11 @@
+.workspace {
+  min-height: calc(100vh - 64px);
+  padding: 24px;
+  background: #f4f7fb;
+}
+
+@media (max-width: 600px) {
+  .workspace {
+    padding: 16px;
+  }
+}

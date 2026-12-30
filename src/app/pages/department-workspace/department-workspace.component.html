@@ -1,0 +1,14 @@
+<div class="workspace">
+  <app-department-list
+    *ngIf="!showForm"
+    (addDepartment)="addDepartment()"
+    (editDepartment)="editDepartment($event)">
+  </app-department-list>
+
+  <app-department-form
+    *ngIf="showForm"
+    [department]="selectedDepartment"
+    (saved)="onSaved()"
+    (cancelled)="onCancelled()">
+  </app-department-form>
+</div>
