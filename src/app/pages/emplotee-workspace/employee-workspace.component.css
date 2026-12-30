@@ -1,0 +1,15 @@
+
+.employee-workspace {
+  width: 100%;
+  min-height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #f5f7fb;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .employee-workspace {
+    padding: 12px;
+  }
+}
