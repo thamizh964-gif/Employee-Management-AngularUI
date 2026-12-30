@@ -1,0 +1,92 @@
+
+<div class="page narrow">
+
+  <div class="page-header">
+    <h2>
+      {{ isEdit() ? "Edit Department" : "New Department" }}
+    </h2>
+  </div>
+
+  @if (isLoading()) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+
+    <div class="form-grid">
+
+      <!-- Department Code -->
+      <mat-form-field appearance="outline">
+        <mat-label>Department Code</mat-label>
+
+        <input
+          matInput
+          formControlName="code"
+          maxlength="20"
+        />
+
+        @if (form.controls['code'].hasError("required")) {
+          <mat-error>Department Code is required</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Department Name -->
+      <mat-form-field appearance="outline">
+        <mat-label>Department Name</mat-label>
+
+        <input
+          matInput
+          formControlName="name"
+          maxlength="100"
+        />
+
+        @if (form.controls['name'].hasError("required")) {
+          <mat-error>Department Name is required</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Description -->
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Description</mat-label>
+
+        <textarea
+          matInput
+          formControlName="description"
+          rows="4">
+        </textarea>
+      </mat-form-field>
+
+      <!-- Status -->
+      <mat-checkbox formControlName="isActive" class="full">
+        Active
+      </mat-checkbox>
+
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="buttons">
+
+      <button
+        mat-flat-button
+        color="primary"
+        type="submit"
+        [disabled]="isSaving() || form.invalid">
+
+        {{ isEdit() ? "Update" : "Save" }}
+
+      </button>
+
+      <button
+        mat-button
+        type="button"
+        (click)="goBack()">
+
+        Close
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>
