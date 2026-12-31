@@ -47,7 +47,7 @@ export class DepartmentService {
     }
 
     return this.http.get<ApiResponse<Department[]>>(
-      `${this.apiUrl}/GetPaged`, { params }
+      `${this.apiUrl}/GetAllPaged`, { params }
     );
   }
 

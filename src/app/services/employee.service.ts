@@ -36,17 +36,17 @@ export class EmployeeService {
   ): Observable<ApiResponse<Employee[]>> {
 
     let params = new HttpParams()
-      .set('code', code || '')
-      .set('name', name || '')
+      .set('Code', code || '')
+      .set('Name', name || '')
       .set('pageNumber', pageNumber)
       .set('pageSize', pageSize);
 
     if (isActive !== null) {
-      params = params.set('isActive', isActive);
+      params = params.set('IsActive', isActive);
     }
 
     return this.http.get<ApiResponse<Employee[]>>(
-      `${this.apiUrl}/GetPaged`, { params }
+      `${this.apiUrl}/GetAllPaged`, { params }
     );
   }
 
