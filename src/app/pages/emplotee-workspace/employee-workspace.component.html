@@ -1,0 +1,18 @@
+
+<div class="employee-workspace">
+
+  @if (showForm) {
+    <app-employee-form
+      [employee]="selectedEmployee"
+      (saved)="onSaved()"
+      (cancelled)="onCancelled()">
+    </app-employee-form>
+  }
+  @else {
+    <app-employee-list
+      (addEmployee)="addEmployee()"
+      (editEmployee)="editEmployee($event)">
+    </app-employee-list>
+  }
+
+</div>
